@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: TMS Requirement Tracker
+    url: https://github.com/dtc245200300-bot/tms-requirements
+    about: Trang chủ repository quản lý yêu cầu TMS.
+  - name: Traceability Matrix
+    url: https://github.com/dtc245200300-bot/tms-requirements/blob/main/docs/TRACEABILITY.md
+    about: Xem liên kết NEED, FEAT, UC và SUPL.

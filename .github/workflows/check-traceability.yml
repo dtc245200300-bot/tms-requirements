@@ -1,0 +1,23 @@
+name: Check UC traceability
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9 * * 1"
+
+permissions:
+  issues: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find UC issues without FEAT reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          echo "UC issues that may be missing a FEAT reference:"
+          gh issue list --repo "$GH_REPO" --state all --label "use-case" \
+            --json number,title,body \
+            --jq '.[] | select((.body // "") | test("FEAT(-ID| ID|-[0-9]+)"; "i") | not) | "Issue #\(.number): \(.title)"'
